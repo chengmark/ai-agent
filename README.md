@@ -1,4 +1,4 @@
-# AI-Gent
+# ai-agent
 
 ## Overview
 Self AI Agent system

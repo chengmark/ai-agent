@@ -81,7 +81,9 @@ function StatusPill({ status }: { status: "idle" | "running" | "paused" | "error
       <span
         className={cn("size-1.5 inline-block mr-1", map.dot, status === "running" && "animate-pulse-dot")}
       />
-      {map.label}
+      <span className={cn(status === "running" && "text-shimmer")}>
+        {map.label}
+      </span>
     </Chip>
   );
 }

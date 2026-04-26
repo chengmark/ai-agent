@@ -1,19 +1,20 @@
 import { fixedSizeChunks } from "./fixed-size";
 import { estimateTokens } from "./tokens";
-import { cosineSimilarity, embedTexts } from "../embedding";
+import { embedTexts } from "../embedding/embedding";
 import { splitSentences } from "./sentence";
+import { cosineSimilarity } from "../embedding/cosine-similarity";
 
 export async function semanticChunks(
   text: string,
   chunkSize: number,
-  overlap: number,
+  overlapSentences: number,
   model: string,
   similarityThreshold: number,
   minChunkSize: number
 ): Promise<string[]> {
   const sentences = splitSentences(text);
   if (sentences.length <= 1) {
-    return fixedSizeChunks(text, chunkSize, overlap);
+    return fixedSizeChunks(text, chunkSize, 0);
   }
 
   const embeddings = await embedTexts(sentences, model);
@@ -29,7 +30,7 @@ export async function semanticChunks(
 
     if (sentenceTokens > chunkSize) {
       flushCurrent(chunks, current);
-      chunks.push(...fixedSizeChunks(sentence, chunkSize, overlap));
+      chunks.push(...fixedSizeChunks(sentence, chunkSize, 0));
       current = [];
       currentTokens = 0;
       continue;
@@ -67,12 +68,29 @@ export async function semanticChunks(
 
   flushCurrent(chunks, current);
 
-  return chunks;
+  return applySentenceOverlap(chunks, overlapSentences);
 }
 
 function flushCurrent(chunks: string[], current: string[]): void {
   if (current.length > 0) {
     chunks.push(current.join(" "));
   }
+}
+
+function applySentenceOverlap(chunks: string[], overlapSentences: number): string[] {
+  const overlapCount = Math.max(0, Math.floor(overlapSentences));
+  if (overlapCount === 0) {
+    return chunks;
+  }
+
+  return chunks.map((chunk, index) => {
+    const previous = chunks[index - 1];
+    if (!previous) {
+      return chunk;
+    }
+
+    const overlap = splitSentences(previous).slice(-overlapCount);
+    return [...overlap, chunk].join(" ").trim();
+  });
 }
 

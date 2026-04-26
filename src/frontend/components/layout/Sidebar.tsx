@@ -48,7 +48,7 @@ export function Sidebar() {
         <div className="size-6 rounded-md bg-primary" aria-hidden />
         <div className="flex flex-col leading-none">
           <span className="text-body-sm text-on-surface font-semibold tracking-tight">
-            ai-gent
+            ai-agent
           </span>
           <span className="text-mono-label text-outline">v0.1 · local</span>
         </div>

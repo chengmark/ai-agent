@@ -1,14 +1,14 @@
-import path from "node:path";
 import type { Config } from "tailwindcss";
 
-const here = (...p: string[]) => path.join(__dirname, ...p);
-
 const config: Config = {
-  content: [
-    here("app/**/*.{ts,tsx}"),
-    here("components/**/*.{ts,tsx}"),
-    here("lib/**/*.{ts,tsx}"),
-  ],
+  content: {
+    relative: true,
+    files: [
+      "./app/**/*.{js,ts,jsx,tsx,mdx}",
+      "./components/**/*.{js,ts,jsx,tsx,mdx}",
+      "./lib/**/*.{js,ts,jsx,tsx,mdx}",
+    ],
+  },
   theme: {
     extend: {
       colors: {

@@ -1,21 +1,21 @@
 {
-  "name": "ai-gent",
+  "name": "ai-agent",
   "private": true,
   "version": "0.1.0",
   "workspaces": [
     "src/*"
   ],
   "scripts": {
-    "dev": "bun run --filter ai-gent-frontend dev",
-    "build": "bun run --filter ai-gent-frontend build",
-    "start": "bun run --filter ai-gent-frontend start",
-    "lint": "bun run --filter ai-gent-frontend lint",
-    "typecheck": "bun run --filter ai-gent-frontend typecheck",
+    "dev": "bun run --filter ai-agent-frontend dev",
+    "build": "bun run --filter ai-agent-frontend build",
+    "start": "bun run --filter ai-agent-frontend start",
+    "lint": "bun run --filter ai-agent-frontend lint",
+    "typecheck": "bun run --filter ai-agent-frontend typecheck",
     "backend:dev": "encore run",
     "backend:check": "encore check",
-    "frontend:dev": "bun run --filter ai-gent-frontend dev",
-    "frontend:build": "bun run --filter ai-gent-frontend build",
-    "frontend:typecheck": "bun run --filter ai-gent-frontend typecheck"
+    "frontend:dev": "bun run --filter ai-agent-frontend dev",
+    "frontend:build": "bun run --filter ai-agent-frontend build",
+    "frontend:typecheck": "bun run --filter ai-agent-frontend typecheck"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.2.0",

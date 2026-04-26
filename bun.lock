@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ai-gent",
+      "name": "ai-agent",
       "dependencies": {
         "@huggingface/transformers": "^4.2.0",
         "@radix-ui/react-dialog": "^1.1.2",
@@ -32,7 +32,7 @@
       },
     },
     "src/frontend": {
-      "name": "ai-gent-frontend",
+      "name": "ai-agent-frontend",
       "version": "0.1.0",
     },
   },
@@ -235,7 +235,7 @@
 
     "adm-zip": ["adm-zip@0.5.17", "", {}, "sha512-+Ut8d9LLqwEvHHJl1+PIHqoyDxFgVN847JTVM3Izi3xHDWPE4UtzzXysMZQs64DMcrJfBeS/uoEP4AD3HQHnQQ=="],
 
-    "ai-gent-frontend": ["ai-gent-frontend@workspace:src/frontend"],
+    "ai-agent-frontend": ["ai-agent-frontend@workspace:src/frontend"],
 
     "any-promise": ["any-promise@1.3.0", "", {}, "sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A=="],
 

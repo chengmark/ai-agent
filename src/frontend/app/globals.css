@@ -48,6 +48,24 @@
 }
 
 @layer utilities {
+  @keyframes text-shimmer {
+    0% {
+      background-position: 200% center;
+    }
+    100% {
+      background-position: -200% center;
+    }
+  }
+
+  @keyframes horizontal-shimmer {
+    0% {
+      background-position: 200% center;
+    }
+    100% {
+      background-position: -200% center;
+    }
+  }
+
   .hairline {
     border-color: #2b303b;
   }
@@ -55,10 +73,37 @@
     border-color: #454b58;
   }
   .text-mono-label {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
+      sans-serif;
     font-size: 12px;
     line-height: 16px;
     letter-spacing: 0.02em;
+  }
+  .text-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      #7f8794 0%,
+      #e6e8ee 45%,
+      #a3a8b2 55%,
+      #7f8794 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: text-shimmer 1.8s linear infinite;
+  }
+  .horizontal-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #4a505b 35%,
+      #d6d9df 50%,
+      #4a505b 65%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: horizontal-shimmer 1.4s linear infinite;
   }
   .panel-grid {
     background-image: linear-gradient(

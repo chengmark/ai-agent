@@ -1,4 +1,4 @@
-# ai-gent · frontend
+# ai-agent · frontend
 
 The workbench UI for the self-hosted AI agent. Built with Next.js 15 (app router),
 Tailwind CSS, and Radix primitives. Styled with the **Monolith Noir Soft** design system
@@ -9,7 +9,7 @@ defined in `../../DESIGN.md`.
 | Route          | Purpose                                                                     |
 | -------------- | --------------------------------------------------------------------------- |
 | `/`            | Agent workbench: prompt input, plan/execute/verify stream, approvals, context |
-| `/rag`         | Declarative knowledge: collections, upload, semantic search preview         |
+| `/rag`         | Declarative knowledge: upload, indexing, semantic search preview            |
 | `/skills`      | Procedural knowledge: manage skills, triggers, tools, evaluations            |
 | `/memory`      | Long-term & short-term memory, heuristics DB                                 |
 | `/tools`       | Tool inventory grouped by 6 categories, policies, command allowlist          |
@@ -26,6 +26,12 @@ bun install
 bun run dev        # http://localhost:3000
 bun run typecheck
 bun run build
+```
+
+Set the Encore API base URL for local RAG integration:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:4000
 ```
 
 ## Design tokens

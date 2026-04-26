@@ -4,7 +4,6 @@ import { ALLOWED_INDEXING_EXTENSIONS } from "./indexing-constants";
 import type { DocumentKind, SourceType } from "../types";
 
 export interface IndexDocumentInput {
-  collectionId: string;
   name: string;
   content?: string;
   contentBase64?: string;

@@ -38,9 +38,8 @@ function toRetrievalMatch(chunk: ChunkSummary, score: number): RetrievalMatch {
   return {
     chunkId: chunk.id,
     documentId: chunk.documentId,
-    collectionId: chunk.collectionId,
-    collection: stringMetadata(chunk.metadata.collectionName),
     documentName: stringMetadata(chunk.metadata.documentName),
+    documentDownloadUrl: `/rag/documents/${encodeURIComponent(chunk.documentId)}/download`,
     sourceUri: optionalStringMetadata(chunk.metadata.sourceUri),
     ordinal: chunk.ordinal,
     score,

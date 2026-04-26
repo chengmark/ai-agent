@@ -42,7 +42,7 @@ export default function SettingsPage() {
           />
           <PanelBody>
             <Label>Display name</Label>
-            <Input defaultValue="ai-gent" className="mb-sm" />
+            <Input defaultValue="ai-agent" className="mb-sm" />
             <Label>Persona</Label>
             <TextArea
               rows={3}

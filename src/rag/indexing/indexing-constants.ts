@@ -19,4 +19,5 @@ export const ALLOWED_INDEXING_EXTENSIONS = [
   ".json",
   ".yaml",
   ".yml",
+  ".clean"
 ] as const;

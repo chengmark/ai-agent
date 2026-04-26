@@ -1,34 +1,50 @@
 export type DocumentKind = "md" | "pdf" | "code" | "url" | "txt" | "other";
 export type SourceType = "upload" | "url" | "inline";
-export type Chunker = "fixed" | "semantic";
+export type Chunker = "fixed-size" | "semantic" | "hybrid";
+export type ChunkOverlapUnit = "tokens" | "sentences";
 export type IndexingJobStatus = "queued" | "processing" | "succeeded" | "failed";
 
-export interface RAGConfig {
-  chunker: Chunker;
+export interface FixedSizeChunkingConfig {
   chunkSize: number;
-  chunkOverlap: number;
-  embedder: string;
-  topK: number;
+  overlap: number;
+  overlapUnit: "tokens";
   similarityThreshold: number;
-  pineconeNamespace: string;
-  pineconeHostConfigured: boolean;
 }
 
-export interface Collection {
-  id: string;
-  name: string;
-  description?: string;
-  documentCount: number;
-  tokenCount: number;
-  chunkCount: number;
-  createdAt: string;
-  updatedAt: string;
+export interface TopicChunkingConfig {
+  minChunkSize: number;
+  maxChunkSize: number;
+  overlap: number;
+  overlapUnit: "sentences";
+  similarityThreshold: number;
+}
+
+export interface RAGConfig {
+  indexing: {
+    chunking: {
+      strategy: Chunker;
+      fixedSize: FixedSizeChunkingConfig;
+      semantic: TopicChunkingConfig;
+      hybrid: TopicChunkingConfig;
+    };
+    embedding: {
+      embedder: string;
+      dimensions: number;
+    };
+    vectorDB: {
+      pineconeNamespace: string;
+      pineconeHostConfigured: boolean;
+    };
+  };
+  retrieval: {
+    topK: number;
+    enableCrossEncoderReranking: boolean;
+    similarityThreshold: number;
+  };
 }
 
 export interface DocumentSummary {
   id: string;
-  collectionId: string;
-  collection: string;
   name: string;
   kind: DocumentKind;
   sourceType: SourceType;
@@ -47,7 +63,6 @@ export interface DocumentSummary {
 export interface ChunkSummary {
   id: string;
   documentId: string;
-  collectionId: string;
   ordinal: number;
   content: string;
   tokens: number;
@@ -57,7 +72,6 @@ export interface ChunkSummary {
 
 export interface IndexingJob {
   id: string;
-  collectionId: string;
   documentId?: string;
   name: string;
   kind: DocumentKind;
@@ -76,9 +90,8 @@ export interface IndexingJob {
 export interface RetrievalMatch {
   chunkId: string;
   documentId: string;
-  collectionId: string;
-  collection: string;
   documentName: string;
+  documentDownloadUrl: string;
   sourceUri?: string;
   ordinal: number;
   score: number;

@@ -27,6 +27,25 @@ RAG modules stores documents of below types:
 - Pinecone
 - huggingface transformers
 
+## Pinecone setup
+The service can use Pinecone in two modes:
+- Existing index: set `PineconeAPIKey` and `PineconeHost`.
+- App-created index: set `PineconeAPIKey` and `PineconeIndexName`; the app will create/verify a serverless cosine index on first Pinecone use.
+
+For the default local embedder (`Xenova/bge-large-en-v1.5`), the index dimension is `1024`.
+
+```bash
+encore secret set --dev PineconeAPIKey
+encore secret set --dev PineconeIndexName
+```
+
+Optional app-created index secrets:
+- `PineconeCloud` defaults to `aws`.
+- `PineconeRegion` defaults to `us-east-1`.
+- `PineconeDimension` defaults to `1024`.
+
+For recommendations, use a dedicated namespace such as `recommendations` by updating the RAG config before indexing item descriptions.
+
 ### APIs
 POST /indexing
 - input: upload a document for indexing

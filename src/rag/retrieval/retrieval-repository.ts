@@ -5,7 +5,6 @@ import { mapChunk } from "../document/document-repository";
 interface ChunkRow {
   id: string;
   document_id: string;
-  collection_id: string;
   ordinal: number;
   content: string;
   token_count: number;
@@ -22,7 +21,7 @@ export async function findChunksByEmbeddingIds(
 
   const placeholders = embeddingIds.map((_, index) => `$${index + 1}`).join(", ");
   const rows = await ragDB.rawQueryAll<ChunkRow>(
-    `SELECT id, document_id, collection_id, ordinal, content, token_count, embedding_id, metadata
+    `SELECT id, document_id, ordinal, content, token_count, embedding_id, metadata
      FROM rag_chunks
      WHERE embedding_id IN (${placeholders})`,
     ...embeddingIds
@@ -33,7 +32,7 @@ export async function findChunksByEmbeddingIds(
 
 export async function listAllChunks(): Promise<ChunkSummary[]> {
   const rows = await ragDB.rawQueryAll<ChunkRow>(
-    `SELECT id, document_id, collection_id, ordinal, content, token_count, embedding_id, metadata
+    `SELECT id, document_id, ordinal, content, token_count, embedding_id, metadata
      FROM rag_chunks
      ORDER BY created_at DESC`
   );

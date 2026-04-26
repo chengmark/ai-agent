@@ -3,7 +3,7 @@ import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 
 export const metadata: Metadata = {
-  title: "ai-gent",
+  title: "ai-agent",
   description: "Self AI Agent system",
 };
 

@@ -13,8 +13,6 @@ type SQLParam =
 
 interface DocumentRow {
   id: string;
-  collection_id: string;
-  collection: string;
   name: string;
   kind: DocumentKind;
   source_type: SourceType;
@@ -33,7 +31,6 @@ interface DocumentRow {
 interface ChunkRow {
   id: string;
   document_id: string;
-  collection_id: string;
   ordinal: number;
   content: string;
   token_count: number;
@@ -42,16 +39,10 @@ interface ChunkRow {
 }
 
 export async function listDocuments(
-  collectionId?: string,
   search?: string
 ): Promise<DocumentSummary[]> {
   const where: string[] = [];
   const params: SQLParam[] = [];
-
-  if (collectionId) {
-    params.push(collectionId);
-    where.push(`d.collection_id = $${params.length}`);
-  }
 
   if (search) {
     params.push(`%${search}%`);
@@ -60,8 +51,6 @@ export async function listDocuments(
 
   const rows = await ragDB.rawQueryAll<DocumentRow>(
     `SELECT d.id,
-            d.collection_id,
-            c.name AS collection,
             d.name,
             d.kind,
             d.source_type,
@@ -76,7 +65,6 @@ export async function listDocuments(
             d.created_at,
             d.updated_at
      FROM rag_documents d
-     JOIN rag_collections c ON c.id = d.collection_id
      ${where.length > 0 ? `WHERE ${where.join(" AND ")}` : ""}
      ORDER BY d.updated_at DESC`,
     ...params
@@ -90,8 +78,6 @@ export async function getDocument(
 ): Promise<DocumentSummary | undefined> {
   const rows = await ragDB.rawQueryAll<DocumentRow>(
     `SELECT d.id,
-            d.collection_id,
-            c.name AS collection,
             d.name,
             d.kind,
             d.source_type,
@@ -106,7 +92,6 @@ export async function getDocument(
             d.created_at,
             d.updated_at
      FROM rag_documents d
-     JOIN rag_collections c ON c.id = d.collection_id
      WHERE d.id = $1`,
     id
   );
@@ -118,7 +103,7 @@ export async function listChunksForDocument(
   documentId: string
 ): Promise<ChunkSummary[]> {
   const rows = await ragDB.rawQueryAll<ChunkRow>(
-    `SELECT id, document_id, collection_id, ordinal, content, token_count, embedding_id, metadata
+    `SELECT id, document_id, ordinal, content, token_count, embedding_id, metadata
      FROM rag_chunks
      WHERE document_id = $1
      ORDER BY ordinal`,
@@ -128,25 +113,10 @@ export async function listChunksForDocument(
   return rows.map(mapChunk);
 }
 
-export async function listChunksForCollection(
-  collectionId: string
-): Promise<ChunkSummary[]> {
-  const rows = await ragDB.rawQueryAll<ChunkRow>(
-    `SELECT id, document_id, collection_id, ordinal, content, token_count, embedding_id, metadata
-     FROM rag_chunks
-     WHERE collection_id = $1
-     ORDER BY document_id, ordinal`,
-    collectionId
-  );
-
-  return rows.map(mapChunk);
-}
-
 export function mapChunk(row: ChunkRow): ChunkSummary {
   return {
     id: row.id,
     documentId: row.document_id,
-    collectionId: row.collection_id,
     ordinal: row.ordinal,
     content: row.content,
     tokens: row.token_count,
@@ -158,8 +128,6 @@ export function mapChunk(row: ChunkRow): ChunkSummary {
 function mapDocument(row: DocumentRow): DocumentSummary {
   return {
     id: row.id,
-    collectionId: row.collection_id,
-    collection: row.collection,
     name: row.name,
     kind: row.kind,
     sourceType: row.source_type,

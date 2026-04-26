@@ -1,21 +1,38 @@
 import { ragDB } from "../db";
-import type { RAGConfig } from "../types";
+import type { Chunker, RAGConfig } from "../types";
 
 interface ConfigRow {
-  chunker: "fixed" | "semantic";
-  chunk_size: number;
-  chunk_overlap: number;
+  chunker: "fixed" | Chunker;
+  fixed_chunk_size: number;
+  fixed_chunk_overlap: number;
+  fixed_similarity_threshold: number;
+  semantic_min_chunk_size: number;
+  semantic_max_chunk_size: number;
+  semantic_overlap: number;
+  semantic_similarity_threshold: number;
+  hybrid_min_chunk_size: number;
+  hybrid_max_chunk_size: number;
+  hybrid_overlap: number;
+  hybrid_similarity_threshold: number;
   embedder: string;
+  embedding_dimensions: number;
   top_k: number;
-  similarity_threshold: number;
+  retrieval_similarity_threshold: number;
+  enable_cross_encoder_reranking: boolean;
   pinecone_namespace: string;
   pinecone_host_configured: boolean;
 }
 
 export async function getConfig(): Promise<RAGConfig> {
   const row = await ragDB.queryRow<ConfigRow>`
-    SELECT chunker, chunk_size, chunk_overlap, embedder, top_k,
-           similarity_threshold, pinecone_namespace, pinecone_host_configured
+    SELECT chunker,
+           fixed_chunk_size, fixed_chunk_overlap, fixed_similarity_threshold,
+           semantic_min_chunk_size, semantic_max_chunk_size, semantic_overlap,
+           semantic_similarity_threshold, hybrid_min_chunk_size,
+           hybrid_max_chunk_size, hybrid_overlap, hybrid_similarity_threshold,
+           embedder, embedding_dimensions, top_k,
+           retrieval_similarity_threshold, enable_cross_encoder_reranking,
+           pinecone_namespace, pinecone_host_configured
     FROM rag_config
     WHERE id = TRUE
   `;
@@ -25,13 +42,47 @@ export async function getConfig(): Promise<RAGConfig> {
   }
 
   return {
-    chunker: row.chunker,
-    chunkSize: row.chunk_size,
-    chunkOverlap: row.chunk_overlap,
-    embedder: row.embedder,
-    topK: row.top_k,
-    similarityThreshold: row.similarity_threshold,
-    pineconeNamespace: row.pinecone_namespace,
-    pineconeHostConfigured: row.pinecone_host_configured,
+    indexing: {
+      chunking: {
+        strategy: normalizeChunker(row.chunker),
+        fixedSize: {
+          chunkSize: row.fixed_chunk_size,
+          overlap: row.fixed_chunk_overlap,
+          overlapUnit: "tokens",
+          similarityThreshold: row.fixed_similarity_threshold,
+        },
+        semantic: {
+          minChunkSize: row.semantic_min_chunk_size,
+          maxChunkSize: row.semantic_max_chunk_size,
+          overlap: row.semantic_overlap,
+          overlapUnit: "sentences",
+          similarityThreshold: row.semantic_similarity_threshold,
+        },
+        hybrid: {
+          minChunkSize: row.hybrid_min_chunk_size,
+          maxChunkSize: row.hybrid_max_chunk_size,
+          overlap: row.hybrid_overlap,
+          overlapUnit: "sentences",
+          similarityThreshold: row.hybrid_similarity_threshold,
+        },
+      },
+      embedding: {
+        embedder: row.embedder,
+        dimensions: row.embedding_dimensions,
+      },
+      vectorDB: {
+        pineconeNamespace: row.pinecone_namespace,
+        pineconeHostConfigured: row.pinecone_host_configured,
+      },
+    },
+    retrieval: {
+      topK: row.top_k,
+      enableCrossEncoderReranking: row.enable_cross_encoder_reranking,
+      similarityThreshold: row.retrieval_similarity_threshold,
+    },
   };
+}
+
+function normalizeChunker(chunker: "fixed" | Chunker): Chunker {
+  return chunker === "fixed" ? "fixed-size" : chunker;
 }

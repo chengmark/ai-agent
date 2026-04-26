@@ -12,7 +12,7 @@ export function Kbd({
     <kbd
       className={cn(
         "inline-flex items-center h-5 min-w-[20px] justify-center px-1 rounded-sm",
-        "border border-hairline text-mono-label text-on-surface-variant bg-surface-container-low",
+        "border border-hairline font-mono text-mono-label text-on-surface-variant bg-surface-container-low",
         className,
       )}
     >

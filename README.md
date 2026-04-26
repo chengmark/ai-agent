@@ -62,6 +62,7 @@ Self AI Agent system
 
 
 ## Structure
+```
 .
 ├── src/                   # Core source code
 │   ├── frontend/          # Web UI
@@ -72,6 +73,7 @@ Self AI Agent system
 ├── package.json
 ├── tsconfig.json
 └── bun.lock
+```
 
 ## AI Agent Knowledge
 - Declarative Knowledge -> RAG system

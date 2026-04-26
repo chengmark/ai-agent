@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+
+# Build output and generated caches
+.next/
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.secrets
+secrets.*
+credentials.*
+service-account*.json
+firebase-adminsdk*.json
+google-credentials*.json
+aws-credentials*
+
+# Private keys and certificates
+*.pem
+*.key
+*.p8
+*.p12
+*.crt
+*.csr
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Local databases and dumps
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.seed
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Encore local/generated files
+encore.gen.go
+encore.gen.cue
+/.encore
+/encore.gen

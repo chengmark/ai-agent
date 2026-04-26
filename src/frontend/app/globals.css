@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background: #0f1117;
+    color: #e6e8ee;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
+      sans-serif;
+    font-size: 13px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-color: #2b303b;
+  }
+
+  ::selection {
+    background: #a3a8b2;
+    color: #ffffff;
+  }
+
+  /* Thin monochrome scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #39404d transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+  }
+  *:hover::-webkit-scrollbar-thumb {
+    background: #39404d;
+  }
+}
+
+@layer utilities {
+  .hairline {
+    border-color: #2b303b;
+  }
+  .hairline-strong {
+    border-color: #454b58;
+  }
+  .text-mono-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.02em;
+  }
+  .panel-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(143, 179, 255, 0.025) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(143, 179, 255, 0.025) 1px,
+        transparent 1px
+      );
+    background-size: 24px 24px;
+  }
+}

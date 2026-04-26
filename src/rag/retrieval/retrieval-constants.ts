@@ -1,0 +1,1 @@
+export const DEFAULT_LOCAL_TOKEN_MIN_LENGTH = 3;
